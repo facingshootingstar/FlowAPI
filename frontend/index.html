@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowAPI — API Marketplace & Gateway</title>
+    <meta name="description" content="Create, publish, and manage APIs with built-in rate limiting, analytics, and documentation.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <span class="logo-text">FlowAPI</span>
+            </div>
+            <span class="badge">v0.1.0</span>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="marketplace" onclick="switchTab('marketplace')">🏪 Marketplace</button>
+            <button class="nav-tab" data-tab="keys" onclick="switchTab('keys')">🔑 API Keys</button>
+            <button class="nav-tab" data-tab="analytics" onclick="switchTab('analytics')">📊 Analytics</button>
+            <button class="nav-tab" data-tab="playground" onclick="switchTab('playground')">🧪 Playground</button>
+        </nav>
+        <div class="header-right">
+            <a href="/docs" class="btn btn-ghost" target="_blank">📄 Docs</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Marketplace Tab -->
+        <section id="tab-marketplace" class="tab-content active">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">API Marketplace</h1>
+                    <p class="section-subtitle">Browse and integrate production-ready APIs</p>
+                </div>
+                <button class="btn btn-primary" onclick="showCreateModal()">+ Create API</button>
+            </div>
+            <div class="api-grid" id="api-grid"></div>
+        </section>
+
+        <!-- Keys Tab -->
+        <section id="tab-keys" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">API Keys</h1>
+                    <p class="section-subtitle">Manage your authentication keys</p>
+                </div>
+                <button class="btn btn-primary" onclick="createNewKey()">+ Generate Key</button>
+            </div>
+            <div class="keys-list" id="keys-list"></div>
+        </section>
+
+        <!-- Analytics Tab -->
+        <section id="tab-analytics" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Analytics</h1>
+                    <p class="section-subtitle">Monitor your API usage and performance</p>
+                </div>
+            </div>
+            <div class="stats-grid" id="stats-grid"></div>
+            <div class="card" style="margin-top:20px">
+                <h3 class="card-title">Recent Requests</h3>
+                <div class="logs-table" id="logs-table"></div>
+            </div>
+        </section>
+
+        <!-- Playground Tab -->
+        <section id="tab-playground" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">API Playground</h1>
+                    <p class="section-subtitle">Test APIs interactively</p>
+                </div>
+            </div>
+            <div class="playground-layout">
+                <div class="card playground-config">
+                    <h3 class="card-title">Request</h3>
+                    <label class="form-label">Select API</label>
+                    <select id="playground-api" class="form-input" onchange="updatePlaygroundParams()"></select>
+                    <div id="playground-params"></div>
+                    <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="runPlayground()">▶ Send Request</button>
+                </div>
+                <div class="card playground-response">
+                    <div class="playground-response-header">
+                        <h3 class="card-title">Response</h3>
+                        <span id="playground-status" class="status-badge"></span>
+                    </div>
+                    <pre class="code-block" id="playground-result">// Click "Send Request" to test an API</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Create Modal -->
+    <div class="modal-overlay" id="create-modal" onclick="hideCreateModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h2 class="modal-title">Create New API</h2>
+            <div class="form-group">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-input" id="new-api-name" placeholder="My Awesome API">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-input" id="new-api-desc" placeholder="What does this API do?">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Method</label>
+                    <select class="form-input" id="new-api-method">
+                        <option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Path</label>
+                    <input type="text" class="form-input" id="new-api-path" placeholder="/endpoint">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select class="form-input" id="new-api-category">
+                        <option>general</option><option>ai</option><option>data</option><option>utility</option><option>fun</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Rate Limit (req/min)</label>
+                    <input type="number" class="form-input" id="new-api-rate" value="100">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" onclick="hideCreateModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitCreateAPI()">Create API</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
